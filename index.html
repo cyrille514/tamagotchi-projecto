@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamagotchi - Mascota Virtual</title>
+    
+    <!-- Importación de Tailwind CSS v4 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+      @import "tailwindcss";
+      @layer base {
+         :root {
+          @apply text-sm;
+           line-height: 1.5;
+         }
+      }
+      /* Fuente clásica serif que imita el estilo de tu imagen */
+      .fuente-serif { font-family: 'Times New Roman', Times, serif; }
+    </style>
+</head>
+
+<body class="bg-[url('bg.jpg')] bg-cover bg-center bg-no-repeat w-full min-h-screen flex flex-col items-center justify-center p-2 sm:p-4 select-none font-sans">
+
+    <!-- Contenedor Principal Adaptable -->
+    <div class="bg-white/95 backdrop-blur-xs p-4 sm:p-8 w-full max-w-4xl border border-gray-300 rounded-xl shadow-lg">
+        
+        <!-- Bloque Superior Flexible -->
+        <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 mb-6 md:mb-8">
+            
+            <!-- CONTENEDOR ANCHURA FIJA ANTI-SALTOS: Garantiza el mismo tamaño para todas las imágenes -->
+            <div class="w-48 h-48 sm:w-60 sm:h-60 md:w-64 md:h-64 flex justify-center items-center bg-gray-50 rounded-lg overflow-hidden border border-gray-200 p-2 shadow-inner">
+                <img id="imagen-patoso" src="./imagenes/alimentar.jpg" alt="Tamagotchi" 
+                     class="w-full h-full object-cover transition-all duration-300">
+            </div>
+            
+            <!-- Panel de Estado Responsivo Fluido -->
+            <div class="fuente-serif space-y-4 text-base sm:text-lg w-full md:w-auto md:min-w-[380px]">
+                <h1 class="text-3xl sm:text-4xl font-bold mb-2 sm:mb-4 text-center md:text-left text-gray-800">Tamagotchi</h1>
+                
+                <!-- Fila Salud (CORREGIDA: Sincronizada con el diseño responsivo de las otras filas) -->
+                <div class="flex items-center justify-between md:justify-start gap-2 sm:gap-3 w-full">
+                    <span class="w-20 sm:w-24 shrink-0 font-medium text-gray-700">Salud:</span>
+                    <span class="w-10 text-right font-mono text-gray-500 shrink-0">(<span id="info-salud">0</span>)</span>
+                    <div class="flex-1 w-full bg-gray-200 h-5 rounded-xs overflow-hidden max-w-[180px] sm:max-w-[200px]">
+                        <div id="barra-salud" class="h-full bg-black transition-all duration-300 w-0"></div>
+                    </div>
+                </div>
+
+                <!-- Fila Felicidad -->
+                <div class="flex items-center justify-between md:justify-start gap-2 sm:gap-3 w-full">
+                    <span class="w-20 sm:w-24 shrink-0 font-medium text-gray-700">Felicidad:</span>
+                    <span class="w-10 text-right font-mono text-gray-500 shrink-0">(<span id="info-felicidad">0</span>)</span>
+                    <div class="flex-1 w-full bg-gray-200 h-5 rounded-xs overflow-hidden max-w-[180px] sm:max-w-[200px]">
+                        <div id="barra-felicidad" class="h-full bg-black transition-all duration-300 w-0"></div>
+                    </div>
+                </div>
+
+                <!-- Fila Limpieza -->
+                <div class="flex items-center justify-between md:justify-start gap-2 sm:gap-3 w-full">
+                    <span class="w-20 sm:w-24 shrink-0 font-medium text-gray-700">Limpieza:</span>
+                    <span class="w-10 text-right font-mono text-gray-500 shrink-0">(<span id="info-limpieza">0</span>)</span>
+                    <div class="flex-1 w-full bg-gray-200 h-5 rounded-xs overflow-hidden max-w-[180px] sm:max-w-[200px]">
+                        <div id="barra-limpieza" class="h-full bg-black transition-all duration-300 w-0"></div>
+                    </div>
+                </div>
+
+                <!-- Fila Energía -->
+                <div class="flex items-center justify-between md:justify-start gap-2 sm:gap-3 w-full">
+                    <span class="w-20 sm:w-24 shrink-0 font-medium text-gray-700">Energía:</span>
+                    <span class="w-10 text-right font-mono text-gray-500 shrink-0">(<span id="info-energia">0</span>)</span>
+                    <div class="flex-1 w-full bg-gray-200 h-5 rounded-xs overflow-hidden max-w-[180px] sm:max-w-[200px]">
+                        <div id="barra-energia" class="h-full bg-black transition-all duration-300 w-0"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Línea divisoria gris -->
+        <div class="border-t border-gray-300 my-4 sm:my-6"></div>
+
+        <!-- Botonera Ultra-Responsiva -->
+        <div class="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3 justify-center items-center">
+            <button id="btn-alimentar" type="button" class="border border-gray-300 bg-gray-200 text-gray-800 font-medium py-2 px-2 sm:py-1.5 sm:px-4 rounded-md hover:bg-gray-100 transition-all cursor-pointer text-xs sm:text-sm active:scale-95 text-center truncate">🍎 Alimentar</button>
+            <button id="btn-jugar" type="button" class="border border-gray-300 bg-gray-200 text-gray-800 font-medium py-2 px-2 sm:py-1.5 sm:px-4 rounded-md hover:bg-gray-100 transition-all cursor-pointer text-xs sm:text-sm active:scale-95 text-center truncate">🤡 Jugar</button>
+            <button id="btn-dormir" type="button" class="border border-gray-300 bg-gray-200 text-gray-800 font-medium py-2 px-2 sm:py-1.5 sm:px-4 rounded-md hover:bg-gray-100 transition-all cursor-pointer text-xs sm:text-sm active:scale-95 text-center truncate">😴 Dormir</button>
+            <button id="btn-duchar" type="button" class="border border-gray-300 bg-gray-200 text-gray-800 font-medium py-2 px-2 sm:py-1.5 sm:px-4 rounded-md hover:bg-gray-100 transition-all cursor-pointer text-xs sm:text-sm active:scale-95 text-center truncate">🚿 Duchar</button>
+            <button id="btn-reprender" type="button" class="border border-gray-300 bg-gray-200 text-gray-800 font-medium py-2 px-2 sm:py-1.5 sm:px-4 rounded-md hover:bg-gray-100 transition-all cursor-pointer text-xs sm:text-sm active:scale-95 text-center truncate">😡 Reprender</button>
+            <button id="btn-acariciar" type="button" class="border border-gray-300 bg-gray-200 text-gray-800 font-medium py-2 px-2 sm:py-1.5 sm:px-4 rounded-md hover:bg-gray-100 transition-all cursor-pointer text-xs sm:text-sm active:scale-95 text-center truncate">🥰 Acariciar</button>
+        </div>
+
+    </div>
+
+    <script src="./js/claseImagen.js"></script>
+    <script src="./js/imagenes.js"></script>
+    <script src="./js/tamagotchi.js"></script>
+</body>
+</html>
